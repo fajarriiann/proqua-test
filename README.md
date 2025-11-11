@@ -1,68 +1,86 @@
-# CodeIgniter 4 Application Starter
+# 🎓 Student Biodata CRUD (CodeIgniter 4)
 
-## What is CodeIgniter?
+A simple CRUD (Create, Read, Update, Delete) application for managing student biodata, built with CodeIgniter 4. Features simple authentication and dynamic, dependent address dropdowns (Province, Regency, District) powered by AJAX.
 
-CodeIgniter is a PHP full-stack web framework that is light, fast, flexible and secure.
-More information can be found at the [official site](https://codeigniter.com).
+## ✨ Features
 
-This repository holds a composer-installable app starter.
-It has been built from the
-[development repository](https://github.com/codeigniter4/CodeIgniter4).
+  * **Authentication:** Simple Login & Logout.
+  * **CRUD:** Manage student data (NIS, Name, Date of Birth, Address).
+  * **Dynamic Dropdowns:** AJAX-driven location selectors.
+  * **Database:** Setup via Migrations and Seeders.
+  * **Styling:** Clean UI with Bootstrap 5.
 
-More information about the plans for version 4 can be found in [CodeIgniter 4](https://forum.codeigniter.com/forumdisplay.php?fid=28) on the forums.
+## 🚀 Installation Guide
 
-You can read the [user guide](https://codeigniter.com/user_guide/)
-corresponding to the latest version of the framework.
+### 1\. Prerequisites
 
-## Installation & updates
+  * PHP 8.1+
+  * Composer
+  * MySQL (or MariaDB)
 
-`composer create-project codeigniter4/appstarter` then `composer update` whenever
-there is a new release of the framework.
+### 2\. Setup Steps
 
-When updating, check the release notes to see if there are any changes you might need to apply
-to your `app` folder. The affected files can be copied or merged from
-`vendor/codeigniter4/framework/app`.
+1.  **Clone the Repository**
 
-## Setup
+    ```bash
+    git clone https://github.com/fajarriiann/proqua-test ci4-biodata
+    cd ci4-biodata
+    ```
 
-Copy `env` to `.env` and tailor for your app, specifically the baseURL
-and any database settings.
+2.  **Install Dependencies**
 
-## Important Change with index.php
+    ```bash
+    composer install
+    ```
 
-`index.php` is no longer in the root of the project! It has been moved inside the *public* folder,
-for better security and separation of components.
+3.  **Configure Environment**
+    Copy `env` to `.env` and configure your database settings.
 
-This means that you should configure your web server to "point" to your project's *public* folder, and
-not to the project root. A better practice would be to configure a virtual host to point there. A poor practice would be to point your web server to the project root and expect to enter *public/...*, as the rest of your logic and the
-framework are exposed.
+    ```bash
+    cp env .env
+    ```
 
-**Please** read the user guide for a better explanation of how CI4 works!
+    Now, edit the `.env` file. Uncomment the `database.default.*` lines and add your credentials:
 
-## Repository Management
+    ```ini
+    database.default.hostname = localhost
+    database.default.database = ci4_crud_biodata
+    database.default.username = root
+    database.default.password = 
+    database.default.DBDriver = MySQLi
+    ```
 
-We use GitHub issues, in our main repository, to track **BUGS** and to track approved **DEVELOPMENT** work packages.
-We use our [forum](http://forum.codeigniter.com) to provide SUPPORT and to discuss
-FEATURE REQUESTS.
+4.  **Database Setup**
+    Create the database (e.g., `ci4_crud_biodata`) in your MySQL client.
 
-This repository is a "distribution" one, built by our release preparation script.
-Problems with it can be raised on our forum, or as issues in the main repository.
+    **a. Run Migrations**
+    This will create all the necessary tables.
 
-## Server Requirements
+    ```bash
+    php spark migrate
+    ```
 
-PHP version 8.1 or higher is required, with the following extensions installed:
+    **b. Run Seeders**
+    This will load the admin user and sample location data.
 
-- [intl](http://php.net/manual/en/intl.requirements.php)
-- [mbstring](http://php.net/manual/en/mbstring.installation.php)
+    ```bash
+    php spark db:seed UserSeeder
+    php spark db:seed LocationSeeder
+    ```
 
-> [!WARNING]
-> - The end of life date for PHP 7.4 was November 28, 2022.
-> - The end of life date for PHP 8.0 was November 26, 2023.
-> - If you are still using PHP 7.4 or 8.0, you should upgrade immediately.
-> - The end of life date for PHP 8.1 will be December 31, 2025.
+    > **Note:** The `LocationSeeder` only contains *sample* data. For complete Indonesian location data, you must import it separately.
 
-Additionally, make sure that the following extensions are enabled in your PHP:
+5.  **Run the Application**
 
-- json (enabled by default - don't turn it off)
-- [mysqlnd](http://php.net/manual/en/mysqlnd.install.php) if you plan to use MySQL
-- [libcurl](http://php.net/manual/en/curl.requirements.php) if you plan to use the HTTP\CURLRequest library
+    ```bash
+    php spark serve
+    ```
+
+    The application will be available at `http://localhost:8080`.
+
+## 🔑 Login Access
+
+You will be redirected to the login page. Use the credentials created by the `UserSeeder`:
+
+  * **Username:** `admin`
+  * **Password:** `admin123`
